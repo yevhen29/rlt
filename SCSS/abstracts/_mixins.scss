@@ -1,0 +1,75 @@
+@use 'sass:math';
+@mixin fluid-text($max, $min){
+    $maxViewportWidth: 1440;
+    $minViewportWidth: 320;
+    $maxSize: math.div($max, 16);
+    $minSize: math.div($min, 16);
+    $maxWidth: math.div($maxViewportWidth, 16);
+    $minWidth: math.div($minViewportWidth, 16);
+    $slope: math.div(($maxSize - $minSize), ($maxWidth - $minWidth));
+    $yAxixIntersection: -$minWidth * $slope + $minSize;
+    font-size: clamp(
+        #{$minSize * 1rem},
+        #{$yAxixIntersection * 1rem} + #{$slope * 100vw},
+        #{$maxSize * 1rem}
+    );
+     @media (min-width: #{$maxViewportWidth}px) {
+        font-size: calc(#{$maxSize * 1rem} + 0.7vw);
+    }
+}
+
+@mixin fluid-margin($max, $min, $value){
+    $maxViewportWidth: 1440;
+    $minViewportWidth: 320;
+    $maxSize: math.div($max, 16);
+    $minSize: math.div($min, 16);
+    $maxWidth: math.div($maxViewportWidth, 16);
+    $minWidth: math.div($minViewportWidth, 16);
+    $slope: math.div(($maxSize - $minSize), ($maxWidth - $minWidth));
+    $yAxixIntersection: -$minWidth * $slope + $minSize;
+    margin-#{$value}: clamp(
+        #{$minSize * 1rem},
+        #{$yAxixIntersection * 1rem} + #{$slope * 100vw},
+        #{$maxSize * 1rem}
+    );
+     @media (min-width: #{$maxViewportWidth}px) {
+        margin-#{$value}: calc(#{$maxSize * 1rem} + 0.7vw);
+    }
+}
+@mixin fluid-padding($max, $min, $value){
+    $maxViewportWidth: 1440;
+    $minViewportWidth: 320;
+    $maxSize: math.div($max, 16);
+    $minSize: math.div($min, 16);
+    $maxWidth: math.div($maxViewportWidth, 16);
+    $minWidth: math.div($minViewportWidth, 16);
+    $slope: math.div(($maxSize - $minSize), ($maxWidth - $minWidth));
+    $yAxixIntersection: -$minWidth * $slope + $minSize;
+    padding-#{$value}: clamp(
+        #{$minSize * 1rem},
+        #{$yAxixIntersection * 1rem} + #{$slope * 100vw},
+        #{$maxSize * 1rem}
+    );
+     @media (min-width: #{$maxViewportWidth}px) {
+        padding-#{$value}: calc(#{$maxSize * 1rem} + 0.7vw);
+    }
+}
+
+@mixin width($max, $min){
+    $maxViewportWidth: 1440;
+    $minViewportWidth: 320;
+    $maxSize: math.div($max, 16);
+    $minSize: math.div($min, 16);
+    $maxWidth: math.div($maxViewportWidth, 16);
+    $minWidth: math.div($minViewportWidth, 16);
+    $slope: math.div(($maxSize - $minSize), ($maxWidth - $minWidth));
+    $yAxixIntersection: -$minWidth * $slope + $minSize;
+    width: clamp(
+        #{$minSize * 1rem},
+        #{$yAxixIntersection * 1rem} + #{$slope * 100vw},
+        #{$maxSize * 1rem}
+    );
+     @media (min-width: #{$maxViewportWidth}px) {
+        width: calc(#{$maxSize * 1rem} + 0.7vw);
+    }
+}

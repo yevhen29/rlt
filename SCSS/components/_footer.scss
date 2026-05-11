@@ -1,0 +1,144 @@
+.footer {
+        padding-block: clamp(rem(10), 3vw, rem(25));
+        background-color: $back-brown;
+        color: $white;
+        &--margin-top{
+            @include fluid-margin(85,30,top);
+        }
+
+		&__container {
+		}
+
+		&__content {
+            display: flex;
+            justify-content: space-between;
+            *{
+                flex: 0 1 25%;
+            }
+            @media (width <= rem(768)) {
+                display: none;
+            }
+            &--mini{
+                @media (width > rem(768)) {
+                    display: none;
+                }
+            }
+		}
+
+		&__first-list {
+            &--mini{
+                @include fluid-text(20,9);
+                display: flex;
+                align-items: center;
+                margin-bottom: 2em;
+                .footer__worktime{
+                    span{
+                        white-space: nowrap;
+                    }
+                    line-height: 120%;
+                    text-align: center;
+                }
+                .logo{
+                    @include fluid-text(80,40);
+                    flex: 1 1 auto;
+                    &::before{
+                        display: inline-block;
+                        position: relative;
+                        left: 56%;
+                        transform: translateX(-50%);
+                        @media (width < rem(450)) {
+                            left: 58%;
+                            
+                        }
+                    }
+
+
+                }
+                .footer__tel-number{
+                    @include fluid-text(20,9);
+                    align-self: start;
+                }
+
+            }
+		}
+
+		&__logo {
+		}
+        
+		&__agensy {
+            @include fluid-text(26,11);
+            margin-block: 0.8em;
+        }
+
+		&__iconlist {
+            display: flex;
+            gap: 0.33em;
+            @include fluid-text(45,20);
+            a{
+            }
+
+		}
+
+		&__second-list {
+            @include fluid-text(20,9);
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            &--mini{
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                .footer__mail{
+                    display: inline-block;
+                    @include fluid-text(20,9);
+                    margin-top: 1.66em;
+                }
+
+            }
+
+		}
+
+		&__contact {
+		}
+
+		&__tel-number {
+		}
+
+		&__worktime {
+            span{
+                display: block;
+            }
+		}
+
+		&__third-list {
+            flex: 0 1 20%;
+		}
+
+        &__img-wrapper{
+            @include width(200,50);
+            margin: 0 auto;
+            overflow: hidden;
+            img{
+                display: block;
+                object-fit: cover;
+                object-position: 50% 50%;
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+		&__qr {
+            display: flex;
+            flex-direction: column;
+            align-items: end;
+            p{
+                @include fluid-text(23,11);
+                margin-top: 0.43em;
+                text-align: center
+            }
+            span{
+                display: block;
+            }
+		}
+}

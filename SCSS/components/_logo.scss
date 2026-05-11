@@ -1,0 +1,4 @@
+.logo{
+    @include fluid-text(60,25);
+    color: $white;
+}

@@ -1,0 +1,47 @@
+button[type="submit"], .button {
+    @include fluid-text(20,10);
+    font-family: $montserrat;
+    color: $white;
+    font-weight: 700;
+    text-align: center;
+    display: inline-block;
+    box-shadow: rem(4) rem(4) rem(4) 0 rgba(0, 0, 0, 0.25);
+    background: linear-gradient(90deg, #eb9562 0%, #e0cfa7 100%);    
+    padding: 2em 4.2em;
+    border-radius: rem(30);
+    white-space: nowrap;
+    position: relative;
+    isolation: isolate;
+    &:hover {
+        transform: translateY(rem(5));
+        &::after{
+            transform: scaleX(1.3) scaleY(1.8);
+            opacity: 0;
+            filter: blur(rem(12));
+        }
+
+    }
+    &:active{
+        transform: translateY(rem(3));
+    }
+    &::after{
+        content: '';
+        transition: all .4s ease-in .1s;
+        display: inline-block;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, #eb9562 0%, #e0cfa7 100%);
+        border-radius: rem(30);
+        position: absolute;
+        top: 0;
+        left: 0;    
+        z-index: -1;
+        filter: blur(0);
+    }
+}
+
+button[type="submit"]{
+    @include fluid-text(14,11);
+    padding: 1.42em 3.57em;
+
+}

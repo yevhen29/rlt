@@ -1,0 +1,19 @@
+.title {
+    @include fluid-text(60, 28);
+    font-family: $roboto;
+    font-weight: $regular;
+    letter-spacing: 0.1em;
+    color: $brown;
+    text-align: center;
+}
+
+.sub-title{
+    font-family: $roboto;
+    font-weight: $regular;
+    letter-spacing: 0.1em;
+    color: $dark;
+}
+.text {
+    font-weight: $light;
+    color: $dark;
+}

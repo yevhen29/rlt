@@ -1,0 +1,15 @@
+.map {
+
+		&__title {
+            @include fluid-margin(52, 10, bottom);
+            @include fluid-margin(112, 33, top);
+		}
+        &__text{
+            @include fluid-text(24,10);
+            @include fluid-margin(12,6,top);
+            font-weight: 500;
+            font-size: 10px;
+            text-align: center;
+            color: $brown;
+        }
+}

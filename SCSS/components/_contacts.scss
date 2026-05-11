@@ -1,0 +1,61 @@
+.contacts {
+
+		&__container {
+                  position: relative;
+		}
+
+		&__title {
+            @include fluid-text(86, 34);
+            @include fluid-margin(90,25, top);
+            @include fluid-margin(50,25, bottom);
+            color: $dark;
+		}
+
+		&__list {
+            @include fluid-text(43, 11);
+            display: flex;
+            flex-direction: column;
+
+            
+		}
+
+		&__item {
+            line-height: 131%;
+            color: $dark;
+            font-weight: 300;
+            &:not(:last-child){
+                margin-bottom: 0.81em;
+            }
+            &:last-child{
+                margin-bottom: 1.92em;
+                max-width: 65%;
+            }
+		}
+
+		&__tel {
+		}
+
+		&__email {
+            text-decoration: underline;
+		}
+
+		&__button {
+            padding: 1.5em 3em;
+		}
+            &__screen{
+                  position: absolute;
+                  width: 30%;
+                  right: 0;
+                  top: 12%;
+                  img{
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                  }
+            }
+
+}
+.map_margin{
+      @include fluid-margin(100,25,bottom);
+}

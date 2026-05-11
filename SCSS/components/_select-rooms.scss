@@ -1,0 +1,86 @@
+.select-rooms {
+	display: flex;
+	flex-wrap: wrap;
+	height: 100vh;
+	width: 100%;
+	&__item {
+			position: relative;
+			flex: 0 0 50%;
+			&_1{
+				background: linear-gradient(rgba(0, 0, 0, 0.45) ), url(../images/one-room.png) center / cover no-repeat;
+			}
+			&_2{
+				background: linear-gradient(rgba(0, 0, 0, 0.45) ), url(../images/two-room.png) center / cover no-repeat;
+			}
+			&_3{
+				background: linear-gradient(rgba(0, 0, 0, 0.45) ), url(../images/office-room.png) center / cover no-repeat;
+			}
+			&_4{
+				background: linear-gradient(rgba(0, 0, 0, 0.45) ), url(../images/studio-room.png) center / cover no-repeat;
+			}
+			@media (width < rem(768)) {
+				flex: 0 0 100%;
+			}
+		}
+		&__link {
+			position: absolute;
+			bottom: 20%;
+			left: 10%;
+			@include fluid-text(26, 12);
+			color: $white;
+			font-weight: $medium;
+			display: inline-block;
+			background: rgba(255, 255, 255, 0.42);
+			padding: 0.38em 0.7em;
+			transition: all .5s ease-in 0s;
+			&_2,&_4{
+				@media (width > rem(768)) {
+					left: 0;
+				}
+			}
+			
+			span{
+				transition: all .3s ease-in-out 0s;
+				display: inline-block;
+			}
+			&.active {
+				box-shadow: 0 rem(10) rem(5) rem(-5) rgba(30, 129, 204, 0.2);
+				bottom: 28%;
+
+			}
+			&.active span {
+				transform: rotate(90deg);
+			}
+			&.active + .select-rooms__popun {
+				opacity: 1;
+    			visibility: visible;
+			}
+		}
+
+		&__popun {
+			height: 100%;
+			display: inline-flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			gap: rem(6);
+			opacity: 0;
+			visibility: hidden;
+			transition: all .5s ease-in 0s;
+			position: relative;
+			left: 10%;
+			@include fluid-text(21, 10);
+			padding-bottom: 0.81em;
+			@media (width < rem(1440)) {
+				padding-bottom: 1.5em;
+			}						
+			@media (width < rem(768)) {
+				padding-bottom: 0.9em;
+			}						
+
+		}
+
+		&__popun-link {
+			display: inline-block;
+			color: $white;
+		}
+}

@@ -1,0 +1,38 @@
+@keyframes shake {
+  0% { 
+    transform: translate(rem(1), rem(1)) rotate(0deg); 
+    border: rem(1) solid rgb(174, 103, 103);
+}
+  10% { transform: translate(rem(-1), rem(2)) rotate(-1deg); }
+  20% { transform: translate(rem(-3), rem(0)) rotate(1deg); }
+  30% { transform: translate(rem(3), rem(2)) rotate(0deg); }
+  40% { transform: translate(rem(1), rem(-1)) rotate(1deg); }
+  50% { transform: translate(rem(-1), rem(2)) rotate(-1deg); }
+  60% { transform: translate(rem(-3), rem(1)) rotate(0deg); }
+  70% { transform: translate(rem(3), rem(1)) rotate(-1deg); }
+  80% { transform: translate(rem(-1), rem(-1)) rotate(1deg); }
+  90% { transform: translate(rem(1), rem(2)) rotate(0deg); }
+  100% { 
+    transform: translate(rem(1), rem(-2)) rotate(-1deg);
+    border: rem(2.5) solid rgb(229, 8, 8); 
+}
+}
+.animating-title{
+    opacity: 0;
+    transform: translateX(rem(-80));
+    transition: all 1s linear;
+}
+.animated-title {
+    opacity: 1;
+    transform: translateX(0);
+
+}
+.animating-button{
+  opacity: 0;
+  transition: all .6s linear;
+  transform: translateY(rem(40));
+}
+.animated-button{
+  opacity: 1;
+  transform: translateY(0);
+}

@@ -1,0 +1,199 @@
+.header {
+      background: linear-gradient(rgba(0, 0, 0, 0.5) ), url(../images/hero-background.png) center / cover no-repeat;
+      &_without-background{
+            background: none;
+      }
+      .logo {
+
+      }
+      &__menu-wpapper{
+            background: rgba(0, 0, 0, 0.55);
+      }
+      &__menu {
+            width: 82%;
+            margin: 0 auto;
+            padding-block: rem(25);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: rgba(0, 0, 0, 0.55);      
+      }
+      &__burger{
+            &.active-burger-2 span{
+                  display: none;
+            }
+            position: relative;
+            z-index: 1001;
+            @include width(50,25);
+            height: rem(20);
+            cursor: pointer;
+            display: none;
+            @media (width < rem(768)) {
+                  display: block;
+
+            }
+
+            &::before,&::after{
+                  content: '';
+                  position: absolute;
+                  display: inline-block;
+                  width: 100%;
+                  height: rem(3);
+                  background-color: $white;
+                  transition: all .2s ease-in;
+            }
+            &::before{
+                  top: 0;
+                  left: 0;
+            }
+            &.active-burger-2::before{
+                  transform: rotate(45deg);
+                  top: 50%;
+            }
+            &::after{
+                  bottom: 0;
+                  left: 0;
+            }
+            &.active-burger-2::after{
+                  transform: rotate(-45deg);
+                  top: 50%;
+            }
+            span{
+                  display: inline-block;
+                  position: absolute;
+                  top: 50%;
+                  transform: translateY(-50%);
+                  width: 100%;
+                  height: rem(3);
+                  background-color: $white;
+            }
+
+      }
+      &__back-list{
+            @media (width <= rem(768)){
+                  transition: all .5s ease-in;
+                  position: fixed;
+                  @include fluid-margin(20,10,top);
+                  top: 0;
+                  right: 0;
+                  transform: translateX(100%);
+                  z-index: 999;
+                  width: 70%;
+                  height: 100vh;
+                  background-color: $back-brown;
+                  border-radius: rem(45) 0 0 rem(45);
+
+                  &:has(.header__list.active-burger){
+                  transform: translateX(0);
+                  }
+            }
+      }
+      &__list {
+      display: flex;
+      align-items: center;
+      @include fluid-text(26,16);
+      gap: 2.413em;
+      margin-left: rem(20);
+      transition: all .6s ease-in;
+            @media (width <= rem(768)) {
+                  .header__link{
+                        color: $dark;
+                  }
+                  opacity: 0.9;
+                  position: fixed;
+                  top: 0;
+                  right: 0;
+                  transform: translateX(100%);
+                  z-index: 1000;
+                  width: 90%;
+                  height: 100vh;
+                  flex-direction: column;
+                  background-color: $white;
+                  border-radius: rem(45) 0 0 rem(45);
+                  padding-top: 3.125em;
+                  @include fluid-margin(80,60,top);
+                  &.active-burger{
+                        transform: translateX(0);
+                  }
+            }
+      }
+
+      &__item {
+            white-space: nowrap;
+            @media (width <= rem(768)) {
+                  border: 0.45px solid $brown;
+                  border-radius: rem(8);
+                  width: 70%;
+                  text-align: center;
+            }
+            @media (width <= rem(580)) {
+                  width: 80%;
+            }
+      }
+      
+      &__link {
+            font-family: $roboto;
+            color: $white;
+            transition: all .4s ease-in-out .1s;
+            display: inline-block;
+            width: 100%;
+            height: 100%;
+            @media (width < rem(768)) {
+                  padding: 0.51em 1.56em;                  
+            }
+            &:hover{
+                  transform: scale(1.06);
+                  color: antiquewhite;
+
+            }
+      }
+      .hero {
+            color: $white;
+            display: flex;
+            flex-direction: column;
+		&__title {
+                  padding-top: 0.5em;
+                  @include fluid-text(100, 23);
+                  font-family: $roboto;
+                  letter-spacing: $letter-spacing;
+                  margin-bottom: 0.57em;
+                  max-width: 60%;
+                  @media (width < rem(568)) {
+                        text-align: center;
+                        max-width: none;
+            }                  
+		}
+
+		&__text {
+                  @include fluid-text(40, 16);
+                  font-weight: 300;
+                  max-width: 60%;
+                  flex: 1 1 auto;
+                  margin-bottom: 1.55em;
+                  @media (width < rem(568)) {
+                        display: none;
+             }
+		}
+
+		&__button {
+                  width: 44%;
+                  @include fluid-margin(112, 12, bottom);
+                   @media (width < rem(768)) {
+                        width: 50%;
+                  }
+                  @media (width < rem(568)) {
+                        align-self: center;
+                        width: 70%;
+                        margin-bottom: 5em;
+                  }
+		}
+}
+
+}
+
+.logo{
+      transition: all .4s ease-out;
+      &:hover {
+            color: rgba(188, 177, 177, 0.4);
+      }
+}

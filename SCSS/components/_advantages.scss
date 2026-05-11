@@ -1,0 +1,92 @@
+.advantages {
+
+		&__title {
+    		@include fluid-text(60, 28);
+			padding-top: 1.46em;
+			padding-bottom: 0.91em;
+			@media (width < rem(768)) {
+				padding-top: 1em;
+				padding-bottom: 0.6em;
+			}
+
+		}
+
+		&__box{
+
+			flex: 0 1 30%;
+			justify-content: center;
+			align-items: center;
+			&_1, &_3 {
+				@media (width < rem(768)) {
+					flex: 1 1 30%;
+					
+				}
+			}
+			&_2{
+				flex: 0 1 40%;
+				@media (width < rem(768)) {
+					flex: 0 1 75%;
+					justify-self: center;
+					
+				}
+				
+			}
+
+		}
+		&__contentbox {
+			@include fluid-text(75, 28);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.5em;
+			@media (width < rem(768)) {
+				flex-wrap: wrap;
+				.advantages__box_1 {
+					order: 1;
+				}
+				.advantages__box_2 {
+					order: 3;
+				}
+				.advantages__box_3 {
+					order: 2;
+				}
+				
+			}
+		}
+
+		&__sub-title {
+			@include fluid-text(56, 24);
+		}
+		
+		&__sub-text {
+			@include fluid-text(24, 11);
+			white-space: nowrap;
+		}
+
+		&__text {
+			@include fluid-text(26, 11);
+			text-align: center;
+			margin-top: 2em;
+			@media (width < rem(768)) {
+				margin-top: 1.1em;
+				
+			}
+
+		}
+}
+
+.box {
+	display: flex;
+	padding: 0.33em;
+	border: rem(1) solid $brown;
+	border-radius: rem(18);
+		&__title {
+			margin-bottom: 0.21em;
+		}
+		&__content{
+			margin-left: 0.37em;
+		}
+		&__text {
+		}
+}
+

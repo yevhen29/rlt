@@ -1,0 +1,35 @@
+.group {
+    @include fluid-margin(100,40,bottom);
+		&__title {
+            @include fluid-text(60,17);
+            color: $dark;
+            margin-block: 1em;
+		}
+
+		&__content {
+            display: flex;
+            align-items: center;
+		}
+
+		&__image {
+            @include fluid-margin(120,30, right);
+            flex: 0 1 40%;
+            img{
+                width: 100%;
+                object-fit: cover;
+                object-position: center
+            }
+		}
+
+		&__list {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+		}
+
+		&__item {
+            @include fluid-text(34,10);
+            line-height: 133%;
+            color: $dark;
+		}
+}
