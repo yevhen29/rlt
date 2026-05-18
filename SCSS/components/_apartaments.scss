@@ -1,0 +1,150 @@
+.apartaments {
+    @include fluid-padding(90,25,top);
+    @include fluid-padding(40,20,bottom);
+		&__container {
+            display: flex;
+            gap: rem(25);
+		}
+
+		&__content {
+            flex: 0 1 55%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            text-align: start;
+            @media (width < rem(768)) {
+                flex-basis: 100%;
+                text-align: center;
+            }
+		}
+        
+		&__title {
+            @include fluid-text(75,24);
+            // white-space: nowrap;
+            color: $dark;
+            @media (width < rem(768)) {
+                align-self: center;
+            }            
+		}
+
+		&__text {
+            @include fluid-margin(52,28,block);
+            text-align: center;
+            line-height: 133%;
+		}
+
+		&__button {
+            @include fluid-text(16,10);
+            padding: 1.875em 3.75em;
+            @media (width < rem(768)) {
+                align-self: center;
+            }                        
+		}
+
+		&__image {
+            flex: 1 1 45%;
+            img{
+                object-fit: cover;
+                display: block;
+                width: 100%;
+                height: 100%;
+            }
+            @media (width < rem(768)) {
+                display: none;
+            }
+		}
+}
+.apartaments-list {
+    @include fluid-padding(100,40,bottom);
+		&__container {
+		}
+
+		&__title {
+            color: $dark;
+            @include fluid-text(60,24);
+            @include fluid-margin(35,15,bottom);
+		}
+
+		&__content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(rem(400), 1fr));
+            gap: clamp(rem(15), 3vw, rem(30));
+            @media (width < rem(768)) {
+                &{
+                    grid-template-columns: 1fr;
+                }
+            }
+            @media (width > rem(1530)) {
+                &{
+                    grid-template-columns: repeat(auto-fit, minmax(rem(600), 1fr));
+                }
+            }
+            // justify-content: center;
+		}
+
+		&__item {
+            display: flex;
+            border-radius: rem(15);
+            border: rem(1) solid $brown;
+            min-width: 0;
+            @media (width < rem(768)) {
+                flex-direction: column;
+                text-align: center;
+            }
+            @include fluid-padding(30,15,block);
+            @include fluid-padding(20,10,inline);
+		}
+
+		&__image {
+            flex: 1 1 40%;
+            min-width: 0;
+
+            img{
+                object-fit: cover;
+                width: 100%;
+                display: block;
+
+            }
+		}
+
+		&__text-content {
+            flex: 1 1 60%;
+            display: flex;
+            flex-direction: column;
+            @include fluid-padding(25,15,left);
+            min-width: 0;
+            @media (width < rem(768)) {
+                padding-left: 0;
+            }
+		}
+
+		&__sub-title {
+            @include fluid-text(30,14);
+            color: $dark;
+            @media (width < rem(768)) {
+                @include fluid-margin(25,10,top);
+                @include fluid-text(45,20);
+            }            
+		}
+
+		&__text {
+            @include fluid-text(16,8);
+            @include fluid-margin(35,20,block);
+            line-height: 131%;
+            font-weight: $light;
+            color: $dark;
+            @media (width < rem(768)) {
+                @include fluid-text(35,15);
+            }              
+		}
+
+		&__link {
+            @include fluid-text(16,8);
+            line-height: 131%;
+            font-family: $montserrat;
+            font-weight: $semi-bold;
+            color: $dark;    
+            align-self: flex-end;        
+		}
+}

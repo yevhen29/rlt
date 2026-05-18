@@ -4,6 +4,7 @@
 @import 'abstracts/mixins';
 @import 'base/typography';
 @import 'components/logo';
+@import 'components/button';
 @import 'components/header.scss';
 @import 'components/select-rooms.scss';
 @import 'components/advantages.scss';
@@ -15,8 +16,9 @@
 @import 'components/group';
 @import 'components/about-sity';
 @import 'components/contacts';
+@import 'components/apartaments';
+@import 'components/room';
 @import 'abstracts/animations';
-@import 'components/button';
 
 body{
     font-family: $montserrat;
